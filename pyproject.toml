@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-h3-continuum-dwd"
+description = "Decode H3 Continuum chunks with pi-H3 DWD pixels instead of a VAE."
+version = "1.0.0"
+license = { file = "LICENSE" }
+
+[project.urls]
+Repository = "https://github.com/misutesu-desu/ComfyUI-H3-Continuum-DWD"
+
+[tool.comfy]
+PublisherId = "misutesu-desu"
+DisplayName = "H3 Continuum DWD"
