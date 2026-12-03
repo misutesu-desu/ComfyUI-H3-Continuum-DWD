@@ -1,0 +1,1304 @@
+{
+  "id": "69cd9461-5a3c-4e07-b848-1b9a72e242cf",
+  "revision": 0,
+  "last_node_id": 21,
+  "last_link_id": 26,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load Diffusion Model (FL2VA)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "Load LakonLab Adapter",
+      "pos": [
+        0,
+        160
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "pi-H3 Adapter (4-step DWD)",
+      "properties": {
+        "cnr_id": "comfyui-piflow",
+        "ver": "4355cc47944e3dbfb175d5f4be3f5af0cfdc08f1",
+        "Node name for S&R": "Load LakonLab Adapter"
+      },
+      "widgets_values": [
+        "pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "adapter_name": "pi_h3_4step_dwd_adapter_int8_convrot.safetensors",
+        "adapter_strength": 1
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -471.27272172407663,
+        123.63636363636368
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "LoRA 1 (opsiyonel)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "your_lora_1.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "your_lora_1.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        0,
+        480
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4,
+            5
+          ]
+        }
+      ],
+      "title": "ModelSamplingMiniMaxH3",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12,
+        3
+      ],
+      "widgets_values_named": {
+        "shift_video": 12,
+        "shift_audio": 3
+      }
+    },
+    {
+      "id": 5,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        640
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Load Text Encoder",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        800
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7,
+            12
+          ]
+        }
+      ],
+      "title": "Load Video VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 7,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        940
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Load Audio VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 8,
+      "type": "KSamplerSelect",
+      "pos": [
+        380,
+        0
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Sampler",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 9,
+      "type": "pi-Flow Scheduler",
+      "pos": [
+        380,
+        140
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "title": "pi-Flow Scheduler (4 adım)",
+      "properties": {
+        "cnr_id": "comfyui-piflow",
+        "ver": "4355cc47944e3dbfb175d5f4be3f5af0cfdc08f1",
+        "Node name for S&R": "pi-Flow Scheduler"
+      },
+      "widgets_values": [
+        4,
+        0,
+        0.96,
+        0.6
+      ],
+      "widgets_values_named": {
+        "steps": 4,
+        "min_raw_t": 0,
+        "max_raw_t": 0.96,
+        "final_step_size_scale": 0.6
+      }
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        380,
+        320
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "First Image",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 11,
+      "type": "H3ContinuumSamplerV39",
+      "pos": [
+        771.6363525390625,
+        -1.4545510031959488
+      ],
+      "size": [
+        420,
+        900
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 7
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 8
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 9
+        },
+        {
+          "name": "sequence_prompt",
+          "type": "STRING",
+          "link": 23
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "Timeline Video Frames",
+          "name": "reference_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "Driving Audio",
+          "name": "driving_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "Driving Audio VAE",
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "label": "Reference Audios (Optional)",
+          "name": "audio_references",
+          "shape": 7,
+          "type": "H3_CONTINUUM_AUDIO_REFERENCES",
+          "link": null
+        },
+        {
+          "name": "reference_images",
+          "shape": 7,
+          "type": "H3_CONTINUUM_REFERENCE_IMAGES_V39",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latents",
+          "shape": 6,
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "audio_latents",
+          "shape": 6,
+          "type": "LATENT",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "assembly_plan",
+          "type": "H3_CONTINUUM_ASSEMBLY_PLAN",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "driving_audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "refine_context",
+          "type": "H3_CONTINUUM_REFINE_CONTEXT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-h3-continuum",
+        "ver": "4ceec35e617b6f8b386ff27c3b326df6b39b61ce",
+        "Node name for S&R": "H3ContinuumSamplerV39"
+      },
+      "widgets_values": [
+        "Auto",
+        6,
+        5,
+        "Auto from First Image",
+        "Draft — 0.30 MP",
+        0.3,
+        "Balanced — 22 frames",
+        351105085327940,
+        "fixed",
+        true,
+        "Basic",
+        "Auto",
+        0,
+        false,
+        false,
+        true,
+        "Save + Auto Resume",
+        "",
+        "Match Output",
+        "",
+        "Efficient - 0.4 MP",
+        "Standard",
+        "Review Each Chunk",
+        "Continue / Next",
+        0,
+        "",
+        "Automatic",
+        "First Image",
+        448,
+        672,
+        "Repeat Reference"
+      ],
+      "widgets_values_named": {
+        "prompt_mode": "Auto",
+        "chunks": 6,
+        "chunk_seconds": 5,
+        "aspect": "Auto from First Image",
+        "preset": "Draft — 0.30 MP",
+        "custom_mp": 0.3,
+        "continuity": "Balanced — 22 frames",
+        "base_seed": 351105085327940,
+        "control_after_generate": "fixed",
+        "audio_continuity": true,
+        "diagnostics": "Basic",
+        "reroll_from_chunk": "Auto",
+        "reroll_nonce": 0,
+        "strict_compatibility": false,
+        "debug": false,
+        "show_preview": true,
+        "run_storage": "Save + Auto Resume",
+        "run_name": "",
+        "reference_size": "Match Output",
+        "project_id": "",
+        "video_reference_size": "Efficient - 0.4 MP",
+        "continuation_backend": "Standard",
+        "generation_mode": "Review Each Chunk",
+        "review_action": "Continue / Next",
+        "take_group": 0,
+        "take_revision_id": "",
+        "take_action": "Automatic",
+        "size_source": "First Image",
+        "width": 448,
+        "height": 672,
+        "video_reference_mode": "Repeat Reference"
+      }
+    },
+    {
+      "id": 12,
+      "type": "H3ContinuumDWDDecode",
+      "pos": [
+        1240,
+        0
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12,
+          "shape": 7,
+          "label": "vae (yedek)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "H3 Continuum DWD Decode (video)",
+      "properties": {
+        "cnr_id": "comfyui-h3-continuum-dwd",
+        "Node name for S&R": "H3ContinuumDWDDecode"
+      }
+    },
+    {
+      "id": 13,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1240,
+        140
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Decode Audio",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      }
+    },
+    {
+      "id": 14,
+      "type": "H3ContinuumAssembleSeamV35",
+      "pos": [
+        1240,
+        300
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 16
+        },
+        {
+          "name": "assembly_plan",
+          "type": "H3_CONTINUUM_ASSEMBLY_PLAN",
+          "link": 17
+        },
+        {
+          "name": "driving_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-h3-continuum",
+        "ver": "4ceec35e617b6f8b386ff27c3b326df6b39b61ce",
+        "Node name for S&R": "H3ContinuumAssembleSeamV35"
+      },
+      "widgets_values": [
+        true,
+        "Auto",
+        "Auto",
+        "Auto",
+        "Basic"
+      ],
+      "widgets_values_named": {
+        "exact_total_duration": true,
+        "audio_seam": "Auto",
+        "video_seam": "Auto",
+        "buffer_backend": "Auto",
+        "diagnostics": "Basic"
+      }
+    },
+    {
+      "id": 15,
+      "type": "CreateVideo",
+      "pos": [
+        1620,
+        0
+      ],
+      "size": [
+        320,
+        174
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Create Video (24 fps)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 16,
+      "type": "SaveVideo",
+      "pos": [
+        1620,
+        200
+      ],
+      "size": [
+        360,
+        734.923076923077
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "title": "Save Video",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MiniMax_H3_Continuum_piH3",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MiniMax_H3_Continuum_piH3",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": [
+        380,
+        700
+      ],
+      "size": [
+        420,
+        360
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Notlar",
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "KURULUM (pi-H3 DWD + Continuum):\n1) ComfyUI-piFlow v1.4.0+ ve ComfyUI-H3-Continuum-DWD klasörü custom_nodes içinde olmalı.\n2) LoRA düğümleri kapalı gelir, kendi LoRA'nı seçip Ctrl+B ile aç. Turbo LoRA yok, pi-H3 adapter onun yerine geçer. 2 adım için 2step DWD adapter'ı seç, scheduler'da steps=2 yap.\n3) H3 DWD Cache: cache_size en az chunks kadar olmalı. 6 parça için 8 yeterli.\n4) Video DWD Decode ile VAE'siz çözülür. VAE yalnızca ilk kareyi encode etmek için ve yedek olarak bağlı.\n   Review Each Chunk ya da Auto Resume ile eski parçalar diskten gelirse DWD pikseli bellekte olmaz, o parça VAE ile çözülür.\n   Hiç VAE decode istemiyorsan generation_mode = Full Run seç ve ComfyUI'ı iş ortasında kapatma.\n5) First Image'a başlangıç görselini yükle. T2V için bağlantıyı sil.\n6) sequence_prompt'u yaz, chunks ve chunk_seconds ayarla. Toplam süre = chunks x chunk_seconds.\n7) Her parçaya ayrı prompt için prompt_mode = List, bloklar arasına tek satırda --- koy."
+      ],
+      "widgets_values_named": {
+        "text": "KURULUM (pi-H3 DWD + Continuum):\n1) ComfyUI-piFlow v1.4.0+ ve ComfyUI-H3-Continuum-DWD klasörü custom_nodes içinde olmalı.\n2) LoRA düğümleri kapalı gelir, kendi LoRA'nı seçip Ctrl+B ile aç. Turbo LoRA yok, pi-H3 adapter onun yerine geçer. 2 adım için 2step DWD adapter'ı seç, scheduler'da steps=2 yap.\n3) H3 DWD Cache: cache_size en az chunks kadar olmalı. 6 parça için 8 yeterli.\n4) Video DWD Decode ile VAE'siz çözülür. VAE yalnızca ilk kareyi encode etmek için ve yedek olarak bağlı.\n   Review Each Chunk ya da Auto Resume ile eski parçalar diskten gelirse DWD pikseli bellekte olmaz, o parça VAE ile çözülür.\n   Hiç VAE decode istemiyorsan generation_mode = Full Run seç ve ComfyUI'ı iş ortasında kapatma.\n5) First Image'a başlangıç görselini yükle. T2V için bağlantıyı sil.\n6) sequence_prompt'u yaz, chunks ve chunk_seconds ayarla. Toplam süre = chunks x chunk_seconds.\n7) Her parçaya ayrı prompt için prompt_mode = List, bloklar arasına tek satırda --- koy."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 18,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -487.78425311726386,
+        309.77587246685704
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "LoRA 2 (opsiyonel)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "your_lora_2.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "your_lora_2.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 19,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        339.8521188420753,
+        -281.44235595998987
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      }
+    },
+    {
+      "id": 20,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -392.8126445862032,
+        517.5150917869211
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "LoRA 3 (opsiyonel)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "your_lora_3.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "your_lora_3.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 21,
+      "type": "H3DWDCache",
+      "pos": [
+        -392,
+        700
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "H3 DWD Cache (chunks kadar ya da fazla)",
+      "properties": {
+        "cnr_id": "comfyui-h3-continuum-dwd",
+        "Node name for S&R": "H3DWDCache"
+      },
+      "widgets_values": [
+        8
+      ],
+      "widgets_values_named": {
+        "cache_size": 8
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      4,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      4,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      5,
+      0,
+      11,
+      1,
+      "CLIP"
+    ],
+    [
+      7,
+      6,
+      0,
+      11,
+      2,
+      "VAE"
+    ],
+    [
+      8,
+      8,
+      0,
+      11,
+      3,
+      "SAMPLER"
+    ],
+    [
+      9,
+      9,
+      0,
+      11,
+      4,
+      "SIGMAS"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      6,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      11,
+      1,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      7,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      12,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      13,
+      0,
+      14,
+      1,
+      "AUDIO"
+    ],
+    [
+      17,
+      11,
+      2,
+      14,
+      2,
+      "H3_CONTINUUM_ASSEMBLY_PLAN"
+    ],
+    [
+      18,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      14,
+      1,
+      15,
+      1,
+      "AUDIO"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      6,
+      "IMAGE"
+    ],
+    [
+      21,
+      3,
+      0,
+      18,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      19,
+      0,
+      11,
+      5,
+      "STRING"
+    ],
+    [
+      24,
+      18,
+      0,
+      20,
+      0,
+      "MODEL"
+    ],
+    [
+      25,
+      20,
+      0,
+      21,
+      0,
+      "MODEL"
+    ],
+    [
+      20,
+      15,
+      0,
+      16,
+      0,
+      "VIDEO"
+    ],
+    [
+      26,
+      21,
+      0,
+      4,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9090909090909091,
+      "offset": [
+        -775.2303683938574,
+        -216.71796234417445
+      ]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
