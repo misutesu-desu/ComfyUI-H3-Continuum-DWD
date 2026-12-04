@@ -781,14 +781,14 @@
         true,
         "Auto",
         "Auto",
-        "Auto",
+        "RAM",
         "Basic"
       ],
       "widgets_values_named": {
         "exact_total_duration": true,
         "audio_seam": "Auto",
         "video_seam": "Auto",
-        "buffer_backend": "Auto",
+        "buffer_backend": "RAM",
         "diagnostics": "Basic"
       }
     },
