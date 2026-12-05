@@ -41,6 +41,10 @@ Gerekenler:
 
 `Review Each Chunk` ya da `Save + Auto Resume` kullanırken eski parçalar diskten yüklenirse DWD pikselleri bellekte olmaz. O parçalar bağlı VAE ile çözülür. Hiç VAE decode istemiyorsan `generation_mode = Full Run` seç ve iş bitmeden ComfyUI'ı kapatma.
 
+## Destek
+
+Düğümler ücretsiz. Uzun video üretiminde işine yaradıysa [GitHub Sponsors](https://github.com/sponsors/misutesu-desu) üzerinden destek olabilirsin, yeni H3 sürümlerine uyarlamayı sürdürmeme yardım eder.
+
 ## Lisans
 
 MIT
